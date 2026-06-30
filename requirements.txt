@@ -1,0 +1,8 @@
+
+
+fastapi
+uvicorn
+python-dotenv
+langchain-groq==0.1.6
+numpy
+remem @ git+https://github.com/harshvardhansingh7/unuseful.git

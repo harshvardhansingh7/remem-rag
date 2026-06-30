@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus AI | RAG Chat Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h1>Nexus<span>AI</span></h1>
+                </div>
+                <p class="tagline">Intelligent RAG Assistant</p>
+            </div>
+
+            <div class="chat-history">
+                <h3><i class="fas fa-history"></i> Recent Chats</h3>
+                <div class="history-list">
+                    <div class="history-item active">
+                        <i class="fas fa-comment"></i>
+                        <span>Current Session</span>
+                    </div>
+                    <div class="history-item">
+                        <i class="fas fa-comment"></i>
+                        <span>Project Discussion</span>
+                    </div>
+                    <div class="history-item">
+                        <i class="fas fa-comment"></i>
+                        <span>Research Questions</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <div class="status-dot connected"></div>
+                    <span>Connected to RAG</span>
+                </div>
+                <button class="new-chat-btn">
+                    <i class="fas fa-plus"></i> New Chat
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-content">
+            <div class="chat-header">
+                <div class="header-left">
+                    <h2><i class="fas fa-robot"></i> AI Assistant</h2>
+                    <div class="model-badge">
+                        <i class="fas fa-database"></i>
+                        RAG Model Active
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" title="Clear Chat">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button class="icon-btn" title="Settings">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chat">
+                <!-- Welcome message -->
+                <div class="message welcome-message">
+                    <div class="avatar bot-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender">Nexus AI</span>
+                            <span class="time">Just now</span>
+                        </div>
+                        <p>Hello! I'm your intelligent RAG assistant. I can help answer questions using my knowledge base. What would you like to know?</p>
+                        <div class="quick-questions">
+                            <span class="quick-label">Try asking:</span>
+                            <button class="quick-question" onclick="insertQuestion('Explain RAG architecture')">Explain RAG architecture</button>
+                            <button class="quick-question" onclick="insertQuestion('What are the benefits of vector databases?')">Benefits of vector databases</button>
+                            <button class="quick-question" onclick="insertQuestion('How does retrieval work in RAG?')">Retrieval in RAG</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <div class="input-icon">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <input
+                        type="text"
+                        id="question"
+                        placeholder="Ask anything... (Press Enter to send)"
+                        autocomplete="off"
+                    />
+                    <div class="input-actions">
+                        <button class="action-btn" title="Attach file">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <button class="action-btn" title="Voice input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="send-btn" onclick="ask()" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Send</span>
+                </button>
+
+                <div class="typing-indicator" id="typingIndicator">
+                    <div class="typing-dots">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                    <span>AI is thinking...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script_remem.js"></script>
+</body>
+</html>
